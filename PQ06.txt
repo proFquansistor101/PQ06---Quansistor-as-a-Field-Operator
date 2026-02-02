@@ -1,0 +1,200 @@
+﻿Chapter 6
+
+Quansistor as a Field Operator
+The Elementary Primitive of Field-Native Execution
+
+proFQuansistor
+
+Abstract
+This document introduces the Quansistor as the elementary computa-
+tional primitive of field-native execution. Unlike classical transistors or
+quantum bits, the Quansistor is defined neither by discrete logical states
+nor by probabilistic measurement outcomes. It is formalized as a local
+operator acting directly on a computational field, without projection into
+Boolean or symbolic domains.
+Within the Quansistor Field Processor (QFP), computation proceeds
+through the controlled composition of such field operators. Execution
+is defined as the evolution of field configurations under operator action,
+rather than as the evaluation of instructions or the manipulation of
+encoded values. The Quansistor thus establishes an operator-first ontol-
+ogy in which fields, not symbols, constitute the primary computational
+substrate.
+The chapter formalizes the Quansistor independently of any specific phys-
+ical realization. Its definition is mathematical and operational, specifying
+how local operator action reshapes admissible field configurations and
+how such actions compose to produce global computational behavior.
+Logical interpretation, when required, is treated as an external projection
+rather than as an intrinsic component of execution.
+
+By defining the Quansistor as a field operator, this document establishes the foundational
+execution primitive of Book II. It provides the conceptual and mathematical basis for QFP
+execution semantics, operator-first instruction spaces, and field-native scheduling mechanisms
+developed in subsequent chapters. In doing so, it marks the definitive transition from projected
+classical computation to fully field-native execution within the QFC framework.
+
+1 Ontology of the Quansistor
+The Quansistor is introduced as the elementary computational primitive of field-native execution.
+Its definition does not arise from circuit design, logical abstraction, or probabilistic measurement,
+but from the ontology of computation itself. In this framework, computation is identified with
+the evolution of a field under operator action, and the Quansistor is defined as the minimal local
+agent of such action.
+At the ontological level, a computational field is taken as the primary substrate. A field is a
+structured space of configurations whose elements represent admissible computational states.
+These configurations are not symbolic encodings, nor are they required to admit discrete
+interpretation. They exist independently of any projection into Boolean logic or numerical
+
+34
+
+
+
+representation.
+The Quansistor is defined as a local operator acting on this field. Locality here is intrinsic
+rather than spatial: a Quansistor acts on a bounded region of the field’s configuration structure,
+modifying admissible states through operator application. This locality ensures composability,
+allowing complex global evolution to arise from the interaction of many Quansistor actions
+without requiring centralized control or global coordination.
+Crucially, the Quansistor does not possess internal states in the classical sense. It is not
+characterized by on/off conditions, stored values, or probabilistic amplitudes. Its identity is
+entirely determined by its operator action: what transformations of the field it induces, under what
+admissibility conditions, and how these transformations compose with others. The Quansistor is
+therefore an operator, not a stateful object.
+Computation proceeds as sequences and compositions of Quansistor actions. These compositions
+define trajectories through the space of field configurations. At no point is it necessary to introduce
+symbolic interpretation, instruction decoding, or logical evaluation. Such interpretations, if
+required, are external to the execution ontology and are treated as projections applied after field
+evolution has occurred.
+This ontology distinguishes the Quansistor fundamentally from classical transistors and quantum
+bits. A transistor is defined by its role in enforcing discrete logical regimes through physical
+thresholds, while a qubit is defined by its representation within a Hilbert space subject to
+measurement. The Quansistor, by contrast, is defined purely by its role as an operator shaping
+field evolution, independent of discretization or measurement.
+By grounding computation in field ontology and operator action, the Quansistor establishes the
+minimal conceptual unit of field-native execution. This definition provides the foundation upon
+which QFP execution semantics, operator-first instruction spaces, and field-native scheduling
+mechanisms are constructed in subsequent chapters. It marks the point at which computation is no
+longer derived from logic, but logic becomes a secondary, optional interpretation of computation.
+
+2 Locality and Operator Action
+Locality is a foundational requirement for any compositional notion of computation. In field-native
+execution, locality cannot be inherited from physical space, circuit layout, or memory addressing.
+Instead, locality must be defined intrinsically within the structure of the computational field
+itself. This chapter formalizes locality as a structural property of operator action rather than a
+spatial constraint.
+Let F denote the space of admissible field configurations. A Quansistor acts as an operator Q
+whose domain of influence is restricted to a bounded substructure of F . This substructure defines
+the locality of the operator. Locality is therefore not defined by coordinates or proximity, but by
+the scope of configuration components whose admissibility relations are modified by operator
+application.
+An operator is local if its action preserves the admissibility structure outside its domain of
+influence. That is, for a configuration f ∈ F , the application Q(f) alters only a constrained
+subset of relations while leaving the remainder invariant. This condition ensures that operator
+actions can be composed without global side effects, enabling scalable field evolution.
+Locality enables the parallel composition of Quansistor actions. Multiple operators may act
+concurrently on disjoint or weakly coupled local domains of the field, provided their domains
+of influence do not violate admissibility constraints when combined. Concurrency is thus a
+consequence of locality, not a separate execution mode. Where domains overlap, composition
+order and compatibility are governed by operator commutation relations.
+
+35
+
+
+
+Operator action is defined purely in terms of transformation, not evaluation. A Quansistor
+does not inspect or branch on field values; it reshapes admissible configurations according to its
+operator definition. This distinction eliminates conditional control flow at the execution level.
+Conditional behavior, when required, emerges from the structure of operator composition or
+from external projection layers, not from intrinsic operator semantics.
+The locality constraint also defines the granularity of execution control. Because Quansistor
+actions are local, global execution behavior emerges from the accumulation of many small, ad-
+missible transformations. This property allows field-native execution to scale without centralized
+scheduling or global state inspection. Control is distributed across operator interactions rather
+than imposed from above.
+By defining locality as a property of operator action on field structure, this chapter establishes
+the conditions under which field-native computation remains composable, parallelizable, and
+well-defined. Locality is not an optimization heuristic, but a semantic requirement that enables
+the Quansistor to function as a meaningful primitive of computation. This definition prepares
+the ground for formal execution semantics and operator-first instruction spaces developed in
+subsequent chapters.
+
+3 Operator Composition and Field Dynamics
+Field-native execution derives its expressive power from the composition of local operator
+actions rather than from centralized control or instruction sequencing. In this framework, global
+computational behavior emerges from the structured interaction of Quansistor operators acting
+on a shared computational field. This chapter formalizes how operator composition induces field
+dynamics.
+Let {Qi} denote a set of Quansistor operators acting on the space of admissible field configurations
+F . Execution proceeds through the successive or concurrent application of these operators,
+producing a sequence of configurations
+
+ft+1 = Qit(ft),
+
+or, in the presence of concurrency, through compatible compositions of multiple operators. The
+ordering, compatibility, and interaction of these operators determine the resulting field trajectory.
+Operator composition is not assumed to be commutative. When two operators act on disjoint
+local domains, their composition is effectively order-independent, and concurrent application
+is admissible. When domains overlap or interact through shared admissibility constraints,
+composition becomes order-sensitive. Non-commutativity is therefore a structural property of
+field interaction rather than a defect to be eliminated.
+Field dynamics arise from repeated operator composition under locality and admissibility con-
+straints. Stable execution regimes correspond to regions of operator space where compositions
+preserve or slowly evolve admissible configurations. Unstable regimes arise when compositions
+amplify local transformations into large-scale reconfiguration of the field. These dynamics are
+intrinsic to operator interaction and do not require explicit control flow or global synchronization.
+Crucially, there is no notion of a program counter or instruction stream in field-native execution.
+What appears as sequencing is an emergent ordering imposed by operator compatibility and
+locality constraints. The field itself determines which operator compositions are admissible at
+each stage of execution, effectively encoding control as a property of field structure rather than
+as an external directive.
+The absence of explicit branching does not limit expressivity. Conditional behavior emerges
+through operator selection constrained by field admissibility: certain operator compositions
+
+36
+
+
+
+become admissible only when the field has evolved into specific configuration classes. In this
+sense, control flow is implicit in the geometry of the field and its evolution, not encoded as
+symbolic decisions.
+By defining execution as the composition of local operator actions, this chapter establishes field
+dynamics as the central mechanism of computation in QFP. Global behavior is an emergent
+property of operator interaction rather than a prescribed sequence of instructions. This perspective
+prepares the ground for defining execution semantics and operator-first instruction spaces in
+subsequent chapters, where control, scheduling, and structure are derived from field dynamics
+rather than imposed upon them.
+
+4 From Operator Dynamics to Global Computation
+The preceding chapters have established the Quansistor as a local field operator, defined locality
+intrinsically in terms of admissibility, and described execution as the composition of such operators
+inducing field dynamics. What remains is to clarify how global computation arises from these
+dynamics without invoking instruction streams, symbolic control, or external orchestration.
+Global computation in a field-native system is not a separate layer imposed on top of operator
+dynamics. It is an emergent property of sustained, structured field evolution under repeated
+operator composition. A computation is identified not by a sequence of executed commands, but
+by the realization of a macroscopic transformation of the field configuration space.
+Let F0 and FT denote classes of admissible field configurations representing initial and terminal
+computational conditions. A computation is said to occur if there exists a trajectory through
+F induced by admissible operator compositions that maps F0 into FT . The internal structure
+of this trajectory need not be symbolically represented or externally controlled; its validity is
+determined solely by operator admissibility and field dynamics.
+Stability plays a central role in distinguishing meaningful computation from arbitrary field
+evolution. Stable computational regimes correspond to attractors or constrained manifolds within
+the configuration space, where operator composition reliably produces consistent large-scale
+behavior. Such regimes provide the functional analog of algorithms, without requiring explicit
+representation as procedures or programs.
+Termination, when required, is likewise an emergent property. Rather than being signaled by a
+halt instruction, termination corresponds to the field entering a configuration class in which no
+further operator compositions relevant to the computation are admissible. The field becomes
+dynamically inert with respect to the active operator set, marking the completion of computation.
+Interpretation of global computation is external to execution. Logical meaning, numerical
+results, or symbolic output are obtained by projecting the terminal field configuration onto
+an interpretive space. This projection is optional and does not participate in execution itself.
+Multiple interpretations may coexist for the same field evolution, underscoring the separation
+between computation and meaning.
+By framing global computation as emergent field behavior arising from operator dynamics, this
+chapter completes the foundational arc of VI.1. Computation is no longer conceived as the
+execution of instructions, but as the lawful evolution of a field under local operator action. This
+perspective enables the formal execution semantics of QFP to be developed without recourse
+to classical control abstractions, providing the point of departure for the execution semantics
+introduced in the next document.
+
+37
